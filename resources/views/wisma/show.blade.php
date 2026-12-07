@@ -26,14 +26,16 @@
     <div class="mt-5 grid md:grid-cols-4 gap-3">
         <div class="md:col-span-3 h-72 md:h-[420px] rounded-2xl overflow-hidden bg-sky-50">
             @if ($mainPhoto)
-                <img id="mainPhoto" src="{{ $mainPhoto }}" alt="{{ $wisma->name }}" class="w-full h-full object-cover">
-            @else
-                <div class="w-full h-full flex items-center justify-center text-slate-400 text-sm">Belum ada foto wisma</div>
-            @endif
+                <img id="mainPhoto" src="{{ \App\Models\Wisma::url($mainPhoto) }}" alt="{{ $wisma->name }}" class="w-full h-full object-cover object-center">
+          @else
+    <img id="mainPhoto" src="{{ asset('images/wisma/wisma2.webp') }}" alt="{{ $wisma->name }}" class="w-full h-full object-cover object-center">
+@endif
         </div>
         <div class="grid grid-cols-4 md:grid-cols-1 gap-3 md:max-h-[420px] md:overflow-auto">
             @foreach ($gallery as $g)
-                <button type="button" onclick="document.getElementById('mainPhoto').src=this.querySelector('img').src" class="h-20 md:h-28 rounded-xl overflow-hidden border border-sky-100 hover:ring-2 hover:ring-sky-400"><img src="{{ $g }}" alt="" class="w-full h-full object-cover"></button>
+                <button type="button" onclick="document.getElementById('mainPhoto').src=this.querySelector('img').src" class="h-20 md:h-28 rounded-xl overflow-hidden border border-sky-100 hover:ring-2 hover:ring-sky-400">
+                    <img src="{{ \App\Models\Wisma::url($g) }}" alt="" class="w-full h-full object-cover object-center">
+                </button>
             @endforeach
         </div>
     </div>
